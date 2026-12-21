@@ -1,0 +1,20 @@
+{
+  "name": "visuallyjs-vue-sequence-diagram",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "vue": "^3.4.27",
+    "@visuallyjs/browser-ui-vue": "2.0.0",
+    "@visuallyjs/browser-ui": "2.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.7"
+  }
+}

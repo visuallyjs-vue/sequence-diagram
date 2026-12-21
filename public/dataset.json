@@ -1,0 +1,194 @@
+{
+  "groups": [
+    {
+      "id": "client",
+      "type": "participant",
+      "x": 40,
+      "y": 60,
+      "width": 160,
+      "height": 680,
+      "order": 0,
+      "name": "Customer",
+      "stereotype": "actor"
+    },
+    {
+      "id": "gateway",
+      "type": "participant",
+      "x": 260,
+      "y": 60,
+      "width": 160,
+      "height": 680,
+      "order": 1,
+      "name": "API Gateway",
+      "stereotype": "boundary"
+    },
+    {
+      "id": "orders",
+      "type": "participant",
+      "x": 480,
+      "y": 60,
+      "width": 160,
+      "height": 680,
+      "order": 2,
+      "name": "Order Service",
+      "stereotype": "service"
+    },
+    {
+      "id": "worker",
+      "type": "participant",
+      "x": 700,
+      "y": 60,
+      "width": 160,
+      "height": 600,
+      "order": 3,
+      "name": "Payment Worker",
+      "stereotype": "database",
+      "createdAtY": 310,
+      "destroyedAtY": 560
+    }
+  ],
+  "nodes": [
+    {
+      "id": "act-gw-1",
+      "type": "activation",
+      "group": "gateway",
+      "x": 73,
+      "y": 95,
+      "width": 14,
+      "height": 470
+    },
+    {
+      "id": "act-ord-1",
+      "type": "activation",
+      "group": "orders",
+      "x": 73,
+      "y": 195,
+      "width": 14,
+      "height": 325
+    },
+    {
+      "id": "act-wrk-1",
+      "type": "activation",
+      "group": "worker",
+      "x": 73,
+      "y": 385,
+      "width": 14,
+      "height": 110
+    },
+    {
+      "id": "frag-alt",
+      "type": "fragment",
+      "x": 90,
+      "y": 295,
+      "width": 730,
+      "height": 345,
+      "operator": "alt",
+      "compartments": [
+        { "guard": "[token valid]", "dividerRatio": 0.72 },
+        { "guard": "[unauthorized]" }
+      ]
+    },
+    {
+      "id": "frag-loop",
+      "type": "fragment",
+      "x": 520,
+      "y": 415,
+      "width": 280,
+      "height": 150,
+      "operator": "loop",
+      "parentFragmentId": "frag-alt",
+      "compartments": [
+        { "guard": "[retry < 3]" }
+      ]
+    },
+    {
+      "id": "note-1",
+      "type": "note",
+      "x": 690,
+      "y": 165,
+      "width": 175,
+      "height": 68,
+      "text": "Drag message labels vertically to reorder, or drag headers horizontally to reorder lifelines."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "client",
+      "target": "gateway",
+      "type": "sync",
+      "data": {
+        "y": 165,
+        "label": "checkout(cartId)",
+        "sequenceNumber": "1. "
+      }
+    },
+    {
+      "id": "e2",
+      "source": "gateway",
+      "target": "gateway",
+      "type": "sync",
+      "data": {
+        "y": 205,
+        "loopGap": 30,
+        "label": "validateJWT()",
+        "sequenceNumber": "2. "
+      }
+    },
+    {
+      "id": "e3",
+      "source": "gateway",
+      "target": "orders",
+      "type": "sync",
+      "data": {
+        "y": 265,
+        "label": "createOrder(cartId)",
+        "sequenceNumber": "3. "
+      }
+    },
+    {
+      "id": "e4",
+      "source": "orders",
+      "target": "worker",
+      "type": "create",
+      "data": {
+        "y": 399,
+        "label": "<<create>>",
+        "sequenceNumber": "4. "
+      }
+    },
+    {
+      "id": "e5",
+      "source": "orders",
+      "target": "worker",
+      "type": "sync",
+      "data": {
+        "y": 465,
+        "label": "chargeCard(total)",
+        "sequenceNumber": "5. "
+      }
+    },
+    {
+      "id": "e6",
+      "source": "worker",
+      "target": "orders",
+      "type": "reply",
+      "data": {
+        "y": 525,
+        "label": "receiptId",
+        "sequenceNumber": "6. "
+      }
+    },
+    {
+      "id": "e7",
+      "source": "gateway",
+      "target": "client",
+      "type": "reply",
+      "data": {
+        "y": 605,
+        "label": "401 Unauthorized",
+        "sequenceNumber": "7. "
+      }
+    }
+  ]
+}
