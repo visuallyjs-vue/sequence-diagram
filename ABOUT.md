@@ -8,6 +8,8 @@ ready: true
 
 Build interactive UML sequence diagrams with draggable participants, editable lifelines, synchronous and asynchronous messages, replies, self-calls, activation bars, combined fragments (alt/else, loop, opt and par), SVG/PNG/JPG export and Mermaid import/export.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 App creates the graph model explicitly and gives [SequenceModel](src/sequence/sequence-model.js) a callback for obtaining the surface. This lets the palette, message tools and participant layout work with one set of lifelines.
